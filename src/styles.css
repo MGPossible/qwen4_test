@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Design-Tokens (dunkle Marine-/Graphitbasis, Türkis-Primärakzent,
+   Gold-Sekundärakzent, Violett für Sonderzustände)
+   ========================================================================== */
+:root {
+  --bg: #0c151c;
+  --panel: #111f28;
+  --erhoeht: #172832;
+  --kontur: #223543;
+  --text: #e8eef2;
+  --text-dim: #9fb0bd;
+  --tuerkis: #67d4cb;
+  --gold: #efc16f;
+  --violett: #9b8cff;
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 12px 16px 36px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--kontur);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.brand h1 {
+  font-size: 1.05rem;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--kontur);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.pill.laeuft {
+  border-color: var(--tuerkis);
+  color: var(--tuerkis);
+}
+
+.pill.gleichgewicht {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.pill.warn {
+  border-color: var(--violett);
+  color: var(--violett);
+}
+
+.transport {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.zeitfaktor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Buttons & Eingaben ---------- */
+.btn {
+  background: var(--erhoeht);
+  color: var(--text);
+  border: 1px solid var(--kontur);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-height: 40px;
+  transition: border-color 120ms ease;
+}
+
+.btn:hover {
+  border-color: var(--tuerkis);
+}
+
+.btn.primaer {
+  background: var(--tuerkis);
+  border-color: var(--tuerkis);
+  color: #06282a;
+  font-weight: 600;
+  min-width: 104px;
+}
+
+.btn.primaer:hover {
+  filter: brightness(1.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tuerkis);
+  outline-offset: 2px;
+}
+
+select,
+input[type='text'],
+input[type='number'] {
+  background: var(--erhoeht);
+  color: var(--text);
+  border: 1px solid var(--kontur);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Hauptlayout ---------- */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--kontur);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.viz-card {
+  padding: 8px;
+}
+
+.viz-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 58vh, 620px);
+}
+
+.viz-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Steuerpanel ---------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gruppe h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  margin: 0 0 8px;
+}
+
+.preset-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+  font-size: 0.87rem;
+}
+
+.preset-btn.aktiv {
+  border-color: var(--tuerkis);
+  background: rgba(103, 212, 203, 0.09);
+}
+
+.regler {
+  margin-bottom: 12px;
+}
+
+.regler-kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.regler-kopf label {
+  font-size: 0.87rem;
+}
+
+.regler-wert {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.regler-wert input {
+  width: 5.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 8px;
+  min-height: 34px;
+}
+
+.regler input[type='range'] {
+  width: 100%;
+  accent-color: var(--tuerkis);
+  height: 30px;
+  margin: 0;
+}
+
+.einheit {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.hinweis {
+  color: var(--text-dim);
+  font-size: 0.76rem;
+  margin: 4px 0 0;
+}
+
+.schalter {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-bottom: 9px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.schalter input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tuerkis);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ---------- Messwerte ---------- */
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.messwert {
+  background: var(--panel);
+  border: 1px solid var(--kontur);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.messwert .name {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.messwert .wert {
+  font-family: Consolas, 'Cascadia Code', Menlo, monospace;
+  font-size: 1.22rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.messwert .einzel {
+  font-size: 0.73rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ---------- Diagramme ---------- */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.chart {
+  margin: 0;
+}
+
+.chart figcaption {
+  font-size: 0.87rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  border-radius: 6px;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.legende-eintrag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legende-strich {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legende-strich.gestrichelt {
+  background-image: linear-gradient(
+    90deg,
+    currentColor 60%,
+    transparent 60%
+  );
+}
+
+/* ---------- Info-Panels ---------- */
+.infos {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.info {
+  padding: 0;
+}
+
+.info summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  list-style: none;
+}
+
+.info summary::-webkit-details-marker {
+  display: none;
+}
+
+.info summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--tuerkis);
+  transition: transform 120ms ease;
+}
+
+.info[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.info > *:not(summary) {
+  padding: 0 14px;
+}
+
+.info > p,
+.info > ul,
+.info > ol {
+  margin-top: 0;
+}
+
+.info > *:last-child {
+  padding-bottom: 14px;
+}
+
+.info p {
+  font-size: 0.87rem;
+  margin: 8px 0;
+}
+
+.gleichungen {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.gleichung {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--kontur);
+  font-size: 0.85rem;
+}
+
+.gleichung code {
+  font-family: Consolas, 'Cascadia Code', Menlo, monospace;
+  color: var(--tuerkis);
+  font-size: 0.95rem;
+}
+
+.aufgaben li,
+.grenzen li,
+.quellen li {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.quellen a {
+  color: var(--tuerkis);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  vertical-align: middle;
+}
+
+.badge-theorie {
+  color: var(--tuerkis);
+  border-color: var(--tuerkis);
+}
+
+.badge-modell {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.badge-illustrativ {
+  color: var(--violett);
+  border-color: var(--violett);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 20px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+/* ---------- Reduzierte Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Schmale Fenster ---------- */
+@media (max-width: 720px) {
+  .app {
+    padding: 8px 10px 28px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .transport {
+    justify-content: flex-start;
+  }
+
+  .viz-wrap {
+    height: clamp(280px, 46vh, 420px);
+  }
+
+  .messwert .wert {
+    font-size: 1.08rem;
+  }
+}
